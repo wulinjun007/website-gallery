@@ -3,327 +3,1191 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>网站图鉴 · Website Atlas</title>
-<meta name="description" content="37 个静态网站的可视化图鉴，按 6 个分类整理：设计研究、复刻与互动、工具与图鉴、副业与经营、知识科普与作品集。">
-<meta name="theme-color" content="#06070b">
+<title>网站图鉴 · Website Atlas — 37 个静态网站，一屏看尽</title>
+<meta name="description" content="37 个静态网站的视觉图鉴：真实首页截图、6 个分类、大图快速浏览与实时预览，涵盖设计研究、副业与经营、工具与图鉴、复刻与互动、知识科普和作品集。">
+<meta name="theme-color" content="#09090b">
+<meta name="color-scheme" content="dark">
+<meta property="og:title" content="网站图鉴 · Website Atlas — 37 个网站，一屏看尽">
+<meta property="og:description" content="真实首页截图、按主题分类，点击任意卡片即可实时预览 37 个精选静态网站。">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="网站图鉴 · Website Atlas">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:url" content="https://linjunwu985-alt.github.io/website-gallery/">
+<meta property="og:image" content="https://linjunwu985-alt.github.io/website-gallery/preview.jpg">
+<meta property="og:image:width" content="1440">
+<meta property="og:image:height" content="900">
+<meta property="og:image:alt" content="网站图鉴首页：左侧视觉分类与 37 个网站的大图网格">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="网站图鉴 · Website Atlas — 37 个网站，一屏看尽">
+<meta name="twitter:description" content="真实首页截图、按主题分类，点击任意卡片即可实时预览 37 个精选静态网站。">
+<meta name="twitter:image" content="https://linjunwu985-alt.github.io/website-gallery/preview.jpg">
+<link rel="canonical" href="https://linjunwu985-alt.github.io/website-gallery/">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
 <style>
 :root{
-  --bg:#07090f;
+  color-scheme:dark;
+  --bg:#09090b;
   --panel:rgba(255,255,255,.04);
-  --line:rgba(255,255,255,.09);
-  --line-strong:rgba(255,255,255,.16);
-  --text:#f5f6f8;
-  --muted:#a2a8b6;
-  --dim:#6f7687;
-  --accent:#7fb0ff;
-  --font:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  --line:rgba(255,255,255,.085);
+  --line-2:rgba(255,255,255,.16);
+  --text:#f5f5f7;
+  --muted:#a1a1a6;
+  --dim:#8e8e93;
+  --font:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","PingFang SC","Hiragino Sans GB","Helvetica Neue","Microsoft YaHei",sans-serif;
+  --mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,monospace;
+  --sidebar-w:252px;
+  --side-left:20px;
+  --main-gap:24px;
+  --ease:cubic-bezier(.2,.8,.2,1);
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scrollbar-gutter:stable}
+html.modal-open,html.modal-open body{overflow:hidden}
 body{
-  margin:0;background:var(--bg);color:var(--text);font-family:var(--font);
-  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+  margin:0;min-height:100vh;background:var(--bg);color:var(--text);font-family:var(--font);
+  -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;
+  overflow-x:hidden;
   background-image:
-    radial-gradient(1000px 500px at 10% -10%, rgba(80,120,255,.14), transparent 60%),
-    radial-gradient(800px 460px at 92% 0%, rgba(150,90,255,.10), transparent 62%);
+    radial-gradient(1100px 560px at 62% -12%, rgba(10,132,255,.13), transparent 62%),
+    radial-gradient(900px 520px at 102% 6%, rgba(191,90,242,.07), transparent 64%),
+    radial-gradient(720px 440px at 14% 22%, rgba(100,210,255,.05), transparent 62%);
   background-attachment:fixed;
 }
 a{color:inherit;text-decoration:none}
-button,input{font:inherit}
-::selection{background:rgba(120,170,255,.3)}
-.wrap{max-width:1160px;margin:0 auto;padding:0 28px}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+input{font:inherit}
+img{display:block}
+::selection{background:rgba(10,132,255,.5);color:#fff}
+:focus-visible{outline:2px solid #f5f5f7;outline-offset:2px}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:#2c2c31;border-radius:10px;border:3px solid var(--bg)}
+::-webkit-scrollbar-thumb:hover{background:#3c3c42}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.skip-link{position:fixed;top:10px;left:10px;z-index:200;background:#fff;color:#000;padding:10px 14px;border-radius:10px;font-size:13px;font-weight:620;transform:translateY(-200%);transition:transform .2s ease}
+.skip-link:focus{transform:none}
+.app{min-height:100vh}
 
-/* top bar */
-.top{position:sticky;top:0;z-index:40;background:rgba(7,9,15,.78);backdrop-filter:blur(20px) saturate(160%);-webkit-backdrop-filter:blur(20px) saturate(160%);border-bottom:1px solid rgba(255,255,255,.06)}
-.top-inner{height:56px;display:flex;align-items:center;justify-content:space-between;gap:16px}
-.brand{display:flex;align-items:center;gap:10px;font-weight:650;font-size:15px;letter-spacing:.01em}
-.brand-mark{width:24px;height:24px;border-radius:7px;background:conic-gradient(from 210deg,#5d8cff,#b15cff,#45d6c0,#5d8cff);display:grid;place-items:center;font-size:11px;font-weight:800;color:#fff}
-.brand small{color:var(--dim);font-size:11px;font-weight:500;letter-spacing:.12em;text-transform:uppercase}
-.top-meta{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:14px}
-.mode-pill{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;padding:4px 10px;font-size:11px}
-.mode-dot{width:6px;height:6px;border-radius:50%;background:#42d392;box-shadow:0 0 8px #42d392}
+/* ---------- Brand ---------- */
+.brand{display:flex;align-items:center;gap:11px;min-width:0}
+.brand-mark{flex:0 0 auto;width:36px;height:36px;border-radius:10px;background:linear-gradient(180deg,#fff,#e8e8ee);display:grid;place-items:center;box-shadow:0 4px 14px rgba(0,0,0,.35),inset 0 -1px 0 rgba(0,0,0,.14)}
+.brand-mark svg{width:22px;height:22px;display:block}
+.brand-text{display:flex;flex-direction:column;line-height:1.15;min-width:0}
+.brand-text strong{font-size:16px;font-weight:680;letter-spacing:-.02em;color:var(--text);white-space:nowrap}
+.brand-text small{font-size:9.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin-top:3px;white-space:nowrap}
 
-/* hero */
-.hero{padding:54px 0 26px}
-.hero h1{font-size:clamp(32px,4.4vw,46px);line-height:1.1;letter-spacing:-.03em;font-weight:750;margin:0 0 10px}
-.hero p{margin:0;color:var(--muted);font-size:14px;line-height:1.7}
-
-/* controls */
-.controls{padding:10px 0 8px}
-.controls-inner{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{border:1px solid var(--line);background:var(--panel);color:var(--muted);padding:7px 13px;border-radius:999px;font-size:12px;cursor:pointer;transition:.2s}
-.chip:hover{color:var(--text);border-color:var(--line-strong)}
-.search{position:relative;min-width:220px;flex:0 1 280px}
-.search svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--dim)}
-.search input{width:100%;height:38px;border-radius:11px;border:1px solid var(--line);background:var(--panel);color:var(--text);padding:0 12px 0 36px;outline:none}
-.search input::placeholder{color:var(--dim)}
-.search input:focus{border-color:rgba(127,176,255,.55);box-shadow:0 0 0 3px rgba(127,176,255,.12)}
-
-/* sections */
-.sections{padding:16px 0 84px}
-.cat-section{margin:0 0 58px;scroll-margin-top:76px}
-.cat-section:last-child{margin-bottom:0}
-.cat-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;padding-bottom:12px;margin-bottom:20px;border-bottom:1px solid var(--line)}
-.cat-head h2{font-size:22px;line-height:1.2;letter-spacing:-.02em;margin:0;font-weight:650}
-.cat-count{font-size:12px;color:var(--dim)}
-.cat-desc{margin-left:auto;font-size:12px;color:var(--dim)}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
-.card{background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.02));border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;transition:transform .3s cubic-bezier(.2,.8,.2,1),border-color .25s}
-.card:hover{transform:translateY(-4px);border-color:var(--line-strong)}
-.shot{position:relative;aspect-ratio:16/10;background:#0e1118;overflow:hidden;cursor:pointer}
-.shot img{width:100%;height:100%;object-fit:cover;object-position:top center;display:block;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
-.card:hover .shot img{transform:scale(1.03)}
-.body{padding:18px 20px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
-.body h3{font-size:19px;line-height:1.35;letter-spacing:-.015em;margin:0;font-weight:650}
-.body h3 a:hover{color:var(--accent)}
-.body p{margin:0;color:var(--muted);font-size:13px;line-height:1.65;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;flex:1}
-.card-foot{display:flex;align-items:center;gap:8px;margin-top:6px;padding-top:12px;border-top:1px solid rgba(255,255,255,.06)}
-.cat-mini{font-size:11px;color:var(--dim);margin-right:auto}
-.actions{margin-left:auto;display:flex;gap:8px}
-.btn{display:inline-flex;align-items:center;gap:4px;border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:9px;padding:7px 12px;font-size:12px;cursor:pointer;transition:.2s}
-.btn:hover{background:rgba(255,255,255,.08);border-color:var(--line-strong)}
-.btn.primary{background:#f5f6f8;color:#090a0f;border-color:#f5f6f8;font-weight:600}
-.empty{text-align:center;color:var(--dim);padding:70px 0;display:none;font-size:14px}
-footer{border-top:1px solid rgba(255,255,255,.06);padding:28px 0 44px;color:var(--dim);font-size:12px}
-.footer-inner{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
-
-/* modal */
-.modal{position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;padding:22px}
-.modal.open{display:flex}
-.modal-backdrop{position:absolute;inset:0;background:rgba(2,3,6,.8);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
-.modal-card{position:relative;z-index:1;width:min(1120px,100%);height:min(82vh,800px);background:#0c0f17;border:1px solid var(--line-strong);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 30px 100px rgba(0,0,0,.65)}
-.modal-head{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 16px;border-bottom:1px solid var(--line);background:rgba(255,255,255,.025)}
-.modal-head strong{font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.modal-actions{display:flex;gap:8px;flex-shrink:0}
-.modal iframe{flex:1;width:100%;border:0;background:#fff}
-.modal-note{padding:8px 16px;color:var(--dim);font-size:11px;border-top:1px solid var(--line);background:#0a0d14}
-
-@media (max-width:820px){
-  .wrap{padding:0 18px}
-  .hero{padding:40px 0 20px}
-  .cat-desc{display:none}
-  .grid{grid-template-columns:1fr;gap:22px}
-  .cat-section{margin-bottom:44px}
-  .modal{padding:10px}
-  .modal-card{height:86vh}
+/* ---------- Sidebar ---------- */
+.sidebar{
+  position:fixed;left:var(--side-left);top:18px;bottom:18px;width:var(--sidebar-w);z-index:40;
+  display:flex;flex-direction:column;padding:12px 10px 9px;border-radius:24px;
+  background:linear-gradient(180deg,rgba(26,26,29,.96),rgba(16,16,19,.97));
+  border:1px solid var(--line);
+  box-shadow:0 24px 70px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.06);
+  backdrop-filter:blur(24px) saturate(150%);-webkit-backdrop-filter:blur(24px) saturate(150%);
 }
-@media (min-width:821px){
-  .grid{max-width:1120px}
+.sidebar .brand{padding:4px 6px 10px;border-radius:14px}
+.nav-head{display:flex;align-items:center;justify-content:space-between;padding:7px 9px;font-size:10px;font-weight:620;letter-spacing:.1em;color:var(--dim);text-transform:uppercase}
+.nav{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:2px;padding:1px 0 4px;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.16) transparent}
+.nav::-webkit-scrollbar{width:4px}
+.nav::-webkit-scrollbar-thumb{background:rgba(255,255,255,.16);border-radius:4px;border:0}
+.nav-item{display:block;width:100%;text-align:left;padding:5px 5px 6px;border-radius:15px;color:var(--muted);transition:background .2s ease,color .2s ease,box-shadow .2s ease}
+.nav-item:hover{background:rgba(255,255,255,.045);color:var(--text)}
+.nav-item.active{background:#242427;color:var(--text);box-shadow:inset 0 0 0 1px rgba(255,255,255,.075),0 6px 16px rgba(0,0,0,.18)}
+.nav-cover{display:block;width:100%;aspect-ratio:3.15/1;border-radius:10px;overflow:hidden;background:#0d0d10;margin-bottom:6px;position:relative}
+.nav-cover::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(255,255,255,.1);pointer-events:none}
+.nav-cover img{width:100%;height:100%;object-fit:cover;object-position:center;transition:transform .55s var(--ease)}
+.nav-item:hover .nav-cover img{transform:scale(1.05)}
+.nav-item.active .nav-cover img{transform:scale(1.02)}
+.nav-label{display:flex;align-items:center;gap:6px;padding:0 3px;font-size:12.5px;font-weight:570;letter-spacing:-.005em;line-height:1.25}
+.nav-label svg{width:13px;height:13px;flex:0 0 auto;color:var(--c);opacity:.95}
+.nav-name{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nav-count{margin-left:auto;font-size:10.5px;font-weight:500;color:var(--dim);font-variant-numeric:tabular-nums;padding-left:4px}
+.nav-item.active .nav-count{color:var(--muted)}
+.side-foot{display:flex;align-items:center;gap:7px;margin-top:5px;padding:10px 8px 2px;border-top:1px solid var(--line);font-size:10.5px;color:var(--dim);white-space:nowrap}
+.live-dot{width:6px;height:6px;border-radius:50%;background:#30d158;box-shadow:0 0 0 3px rgba(48,209,88,.14);flex:0 0 auto}
+
+/* ---------- Mobile header ---------- */
+.mheader{display:none;position:sticky;top:0;z-index:45;align-items:center;justify-content:space-between;height:56px;padding:0 16px;background:rgba(10,10,12,.82);backdrop-filter:blur(24px) saturate(160%);-webkit-backdrop-filter:blur(24px) saturate(160%);border-bottom:1px solid var(--line)}
+.mheader .brand{gap:9px}
+.mheader .brand-mark{width:30px;height:30px;border-radius:9px}
+.mheader .brand-mark svg{width:19px;height:19px}
+.mheader .brand-text strong{font-size:15.5px}
+.mheader .brand-text small{font-size:8.5px;margin-top:2px}
+.m-actions{display:flex;align-items:center;gap:8px}
+.m-icon-btn{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:#1b1b1e;border:1px solid var(--line);color:var(--text);transition:background .2s ease,transform .2s ease}
+.m-icon-btn svg{width:18px;height:18px}
+.m-icon-btn:active{transform:scale(.94)}
+.msearch{display:none;position:fixed;top:56px;left:0;right:auto;width:100vw;z-index:55;padding:9px 14px 11px;background:rgba(10,10,12,.96);backdrop-filter:blur(24px) saturate(160%);-webkit-backdrop-filter:blur(24px) saturate(160%);border-bottom:1px solid var(--line);gap:8px;align-items:center}
+.msearch.open{display:flex}
+.m-search-field{position:relative;flex:1;min-width:0}
+.m-search-field>svg{position:absolute;left:13px;top:50%;transform:translateY(-50%);width:16px;height:16px;color:var(--dim);pointer-events:none}
+.m-search-field input{width:100%;height:42px;border-radius:12px;border:1px solid var(--line-2);background:#1b1b1e;color:var(--text);padding:0 40px 0 38px;outline:none;font-size:15px;-webkit-appearance:none;appearance:none}
+.m-search-field input::placeholder{color:var(--dim)}
+.m-search-field input:focus{border-color:rgba(255,255,255,.34);box-shadow:0 0 0 3px rgba(255,255,255,.08)}
+.m-search-field .search-clear{right:7px}
+.msearch-cancel{font-size:14px;color:var(--muted);padding:8px 4px;white-space:nowrap}
+.msearch-cancel:hover{color:#fff}
+
+/* ---------- Main layout ---------- */
+.main{display:flex;flex-direction:column;margin-left:calc(var(--side-left) + var(--sidebar-w) + var(--main-gap));padding:18px 24px 0 0;min-width:0;min-height:100vh}
+
+/* ---------- Top bar ---------- */
+.topbar{
+  order:-1;position:sticky;top:16px;z-index:30;display:flex;align-items:center;gap:10px;
+  padding:6px 8px;border-radius:20px;background:rgba(22,22,25,.8);border:1px solid var(--line);
+  backdrop-filter:blur(26px) saturate(160%);-webkit-backdrop-filter:blur(26px) saturate(160%);
+  box-shadow:0 12px 34px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.055);
+}
+.cat-tabs{display:flex;align-items:center;gap:2px;flex:1;min-width:0;overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none;padding:1px}
+.cat-tabs::-webkit-scrollbar{display:none}
+.tab{flex:0 0 auto;display:inline-flex;align-items:center;gap:7px;height:44px;padding:0 12px;border-radius:14px;color:var(--muted);font-size:13px;font-weight:570;white-space:nowrap;transition:background .2s ease,color .2s ease,box-shadow .2s ease}
+.tab>svg{width:16px;height:16px;color:var(--c);opacity:.92;transition:color .2s ease}
+.tab .n{font-size:10.5px;font-weight:620;color:var(--dim);font-variant-numeric:tabular-nums;margin-left:1px;transition:color .2s ease}
+.tab:hover{color:var(--text);background:rgba(255,255,255,.055)}
+.tab.active{background:#f5f5f7;color:#0a0a0b;box-shadow:0 2px 10px rgba(0,0,0,.4),inset 0 -1px 0 rgba(0,0,0,.12)}
+.tab.active>svg{color:#0a0a0b;opacity:1}
+.tab.active .n{color:rgba(10,10,11,.58)}
+.q-chip{flex:0 0 auto;display:inline-flex;align-items:center;gap:5px;height:36px;padding:0 8px 0 10px;margin-right:4px;border-radius:11px;background:rgba(10,132,255,.15);border:1px solid rgba(80,160,255,.32);color:#d6e8ff;font-size:12px;font-weight:570;max-width:186px;transition:background .2s ease}
+.q-chip:hover{background:rgba(10,132,255,.25)}
+.q-chip .q-text{max-width:116px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.q-chip svg{width:12px;height:12px;opacity:.78;flex:0 0 auto}
+.q-chip svg.q-ico{width:13px;height:13px;opacity:.7}
+.search{position:relative;flex:0 1 232px;min-width:190px}
+.search>svg{position:absolute;left:13px;top:50%;transform:translateY(-50%);width:15px;height:15px;color:var(--dim);pointer-events:none}
+.search input{width:100%;height:44px;border-radius:14px;border:1px solid rgba(255,255,255,.075);background:#1c1c1f;color:var(--text);padding:0 48px 0 36px;outline:none;font-size:13px;transition:border-color .2s ease,box-shadow .2s ease,background .2s ease;-webkit-appearance:none;appearance:none}
+.search input::placeholder{color:var(--dim)}
+.search input::-webkit-search-cancel-button,.m-search-field input::-webkit-search-cancel-button{-webkit-appearance:none;display:none}
+.search input:focus{background:#202024;border-color:rgba(255,255,255,.26);box-shadow:0 0 0 3px rgba(255,255,255,.07)}
+.search kbd{position:absolute;right:10px;top:50%;transform:translateY(-50%);font-family:var(--font);font-size:10px;font-weight:620;color:var(--muted);background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:6px;padding:3px 5px;line-height:1;pointer-events:none;white-space:nowrap}
+.search-clear{position:absolute;right:8px;top:50%;transform:translateY(-50%);width:26px;height:26px;border-radius:50%;display:grid;place-items:center;color:var(--muted);background:rgba(255,255,255,.09);transition:background .2s ease,color .2s ease}
+.search-clear:hover{background:rgba(255,255,255,.18);color:#fff}
+.search-clear svg{width:11px;height:11px}
+
+/* ---------- Hero ---------- */
+.hero{order:0;display:flex;align-items:flex-end;justify-content:space-between;gap:28px;padding:26px 6px 22px}
+.hero-copy{min-width:0}
+.eyebrow{display:inline-flex;align-items:center;gap:7px;font-size:10.5px;font-weight:620;color:var(--muted);margin-bottom:12px;white-space:nowrap}
+.eyebrow-en{letter-spacing:.14em;text-transform:uppercase}
+.eyebrow-sep{width:3px;height:3px;border-radius:50%;background:var(--dim);opacity:.75;flex:0 0 auto}
+.eyebrow-cn{letter-spacing:.07em;color:var(--dim)}
+.hero h1{margin:0 0 12px;width:fit-content;font-size:clamp(34px,3.5vw,50px);line-height:1.05;letter-spacing:-.042em;font-weight:720;color:var(--text);background:linear-gradient(180deg,#fff 22%,#c2c2cb 118%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+@supports not ((-webkit-background-clip:text) or (background-clip:text)){.hero h1{background:none;-webkit-text-fill-color:currentColor}}
+.hero p{margin:0;max-width:600px;color:var(--muted);font-size:14px;line-height:1.65;letter-spacing:.002em}
+.hero p strong{color:var(--text);font-weight:600}
+.hero-stats{display:flex;flex:0 0 auto;padding:5px;border-radius:18px;background:rgba(24,24,27,.72);border:1px solid var(--line);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:inset 0 1px 0 rgba(255,255,255,.05)}
+.stat{min-width:102px;padding:10px 16px 9px}
+.stat+.stat{border-left:1px solid var(--line)}
+.stat b{display:block;font-size:25px;line-height:1;font-weight:690;letter-spacing:-.035em;color:var(--text);font-variant-numeric:tabular-nums;margin-bottom:5px}
+.stat span{display:block;font-size:10.5px;color:var(--dim);letter-spacing:.04em}
+
+/* ---------- Catalog ---------- */
+.catalog{flex:1 0 auto;padding:22px 0 34px;scroll-margin-top:92px;outline:none}
+.content-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;padding:0 6px 14px}
+.head-title{display:flex;align-items:center;gap:10px;min-width:0;flex-wrap:wrap}
+.content-head h2{margin:0;font-size:22px;line-height:1.2;font-weight:680;letter-spacing:-.025em;color:var(--text)}
+.head-count{display:inline-flex;align-items:center;height:24px;padding:0 9px;border-radius:999px;background:rgba(255,255,255,.065);border:1px solid var(--line);font-size:11px;font-weight:570;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.head-desc{margin:0;font-size:12px;color:var(--dim);line-height:1.5;text-align:right;max-width:60%}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(282px,1fr));gap:16px}
+
+/* ---------- Cards ---------- */
+@keyframes cardIn{from{opacity:0;transform:translateY(12px) scale(.985)}to{opacity:1;transform:none}}
+.card{
+  position:relative;aspect-ratio:16/10;border-radius:18px;overflow:hidden;background:#151518;isolation:isolate;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.07),0 12px 28px rgba(0,0,0,.22);
+  transition:transform .45s var(--ease),box-shadow .45s ease;
+  animation:cardIn .5s var(--ease) backwards;animation-delay:var(--d,0ms);
+}
+.grid.no-anim .card{animation:none}
+.card:hover{transform:translateY(-4px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.18),0 24px 48px rgba(0,0,0,.5)}
+.card:active{transform:translateY(-1px) scale(.995)}
+.card-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top center;z-index:0;transition:transform .8s var(--ease);user-select:none;-webkit-user-drag:none}
+.card:hover .card-img{transform:scale(1.05)}
+.card::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(0,0,0,.34) 0%,rgba(0,0,0,0) 22%,rgba(0,0,0,0) 42%,rgba(0,0,0,.5) 68%,rgba(0,0,0,.86) 100%)}
+.card-hit{position:absolute;inset:0;z-index:2;width:100%;height:100%;border-radius:inherit;cursor:pointer;background:transparent}
+.card-hit:focus-visible{outline:2px solid #f5f5f7;outline-offset:-4px;border-radius:18px}
+.card:has(.card-hit:focus-visible){outline:2px solid #f5f5f7;outline-offset:3px}
+.card:has(.card-hit:focus-visible) .card-hit:focus-visible{outline:none}
+.card-chip{
+  position:absolute;top:11px;left:11px;z-index:3;display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 9px 0 8px;
+  border-radius:999px;background:rgba(12,12,15,.56);border:1px solid rgba(255,255,255,.16);
+  backdrop-filter:blur(16px) saturate(150%);-webkit-backdrop-filter:blur(16px) saturate(150%);
+  color:#fff;font-size:11px;font-weight:600;line-height:1;letter-spacing:.01em;white-space:nowrap;pointer-events:none;
+  box-shadow:0 2px 10px rgba(0,0,0,.2);
+}
+.cdot{width:6px;height:6px;border-radius:50%;background:var(--c);box-shadow:0 0 7px var(--c);flex:0 0 auto}
+.chip-code{font-family:var(--mono);font-size:10px;font-weight:600;letter-spacing:.06em;color:rgba(255,255,255,.94)}
+.chip-label{color:rgba(255,255,255,.84);font-weight:570}
+.card-open{
+  position:absolute;top:11px;right:11px;z-index:5;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;
+  color:#fff;background:rgba(12,12,15,.56);border:1px solid rgba(255,255,255,.16);
+  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  transition:background .2s ease,color .2s ease,transform .25s var(--ease),border-color .2s ease;
+}
+.card-open svg{width:14px;height:14px}
+.card-open:hover{background:#fff;color:#0a0a0b;border-color:#fff;transform:scale(1.07)}
+.card-body{position:absolute;left:0;right:0;bottom:0;z-index:3;display:flex;align-items:flex-end;gap:10px;padding:14px 14px 13px 15px;pointer-events:none}
+.card-text{flex:1;min-width:0}
+.card-title{margin:0 0 3px;font-size:18px;line-height:1.25;font-weight:660;letter-spacing:-.018em;color:#fff;text-shadow:0 1px 14px rgba(0,0,0,.45);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+.card-desc{margin:0;font-size:12px;line-height:1.4;color:rgba(255,255,255,.75);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 1px 8px rgba(0,0,0,.55);transition:color .2s ease}
+.card:hover .card-desc{color:rgba(255,255,255,.93)}
+.card-peek{
+  flex:0 0 auto;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;color:#fff;
+  background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.24);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  transition:background .25s ease,color .25s ease,transform .3s var(--ease),border-color .25s ease;
+}
+.card-peek svg{width:16px;height:16px}
+.card:hover .card-peek{background:#fff;color:#0a0a0b;border-color:#fff;transform:scale(1.06)}
+
+/* ---------- Empty ---------- */
+.empty{margin:4px 0 20px;border-radius:22px;border:1px solid var(--line);background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.018));padding:54px 24px 46px;text-align:center}
+.empty-icon{width:52px;height:52px;margin:0 auto 16px;border-radius:16px;display:grid;place-items:center;background:#1d1d21;border:1px solid var(--line-2);color:var(--muted)}
+.empty-icon svg{width:24px;height:24px}
+.empty h3{margin:0 0 7px;font-size:19px;font-weight:660;letter-spacing:-.02em;color:var(--text)}
+.empty p{margin:0 auto;max-width:460px;font-size:13px;line-height:1.65;color:var(--muted);overflow-wrap:anywhere}
+.empty-actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:20px}
+.btn-primary{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:40px;padding:0 17px;border-radius:999px;background:#f5f5f7;color:#0a0a0b;font-size:13px;font-weight:630;transition:transform .2s ease,background .2s ease}
+.btn-primary:hover{background:#fff;transform:translateY(-1px)}
+.btn-ghost{display:inline-flex;align-items:center;justify-content:center;height:40px;padding:0 17px;border-radius:999px;background:#1d1d21;border:1px solid var(--line);color:var(--text);font-size:13px;font-weight:570;transition:background .2s ease}
+.btn-ghost:hover{background:#28282c}
+.empty-sug{display:flex;justify-content:center;align-items:center;gap:7px;flex-wrap:wrap;margin-top:22px;font-size:11.5px;color:var(--dim)}
+.sug{padding:6px 11px;border-radius:999px;background:rgba(255,255,255,.055);border:1px solid var(--line);color:var(--muted);font-size:11.5px;transition:background .2s ease,color .2s ease}
+.sug:hover{background:rgba(255,255,255,.11);color:#fff}
+
+/* ---------- Footer ---------- */
+.foot{display:flex;justify-content:space-between;align-items:center;gap:10px 18px;flex-wrap:wrap;margin-top:auto;padding:20px 6px 30px;border-top:1px solid var(--line);color:var(--dim);font-size:11.5px;line-height:1.6}
+.foot strong{color:var(--muted);font-weight:600}
+
+/* ---------- Modal ---------- */
+.modal{position:fixed;left:0;top:0;width:100vw;height:100vh;height:100dvh;z-index:120;display:flex;align-items:center;justify-content:center;padding:20px;visibility:hidden;opacity:0;pointer-events:none;transition:opacity .25s ease,visibility .25s ease}
+.modal.open{visibility:visible;opacity:1;pointer-events:auto}
+.modal-backdrop{position:absolute;inset:0;background:rgba(4,4,6,.74);backdrop-filter:blur(22px) saturate(120%);-webkit-backdrop-filter:blur(22px) saturate(120%)}
+.modal-card{
+  position:relative;z-index:1;width:min(1260px,100%);height:min(880px,88vh);height:min(880px,88dvh);
+  display:flex;flex-direction:column;overflow:hidden;border-radius:24px;background:#0f0f12;
+  border:1px solid rgba(255,255,255,.12);
+  box-shadow:0 50px 140px rgba(0,0,0,.75),0 0 0 1px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.07);
+  transform:translateY(16px) scale(.975);transition:transform .38s var(--ease);outline:none;
+}
+.modal.open .modal-card{transform:none}
+.modal-head{display:flex;align-items:center;gap:10px;min-height:62px;padding:10px 12px 10px 14px;border-bottom:1px solid var(--line);background:rgba(255,255,255,.022);flex:0 0 auto}
+.modal-badge{display:inline-flex;align-items:center;gap:7px;height:28px;padding:0 10px;border-radius:999px;background:rgba(255,255,255,.055);border:1px solid var(--line);font-size:11px;font-weight:600;color:var(--muted);white-space:nowrap;flex:0 0 auto}
+.modal-titles{flex:1;min-width:0;padding:0 2px}
+.modal-titles h2{margin:0;font-size:15px;font-weight:650;letter-spacing:-.015em;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.3}
+.modal-titles span{display:block;margin-top:2px;font-size:11px;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.3}
+.modal-nav{display:flex;align-items:center;gap:5px;flex:0 0 auto}
+.modal-count{font-size:11px;color:var(--dim);font-variant-numeric:tabular-nums;min-width:48px;text-align:center;letter-spacing:.02em}
+.icon-btn{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:#1b1b1e;border:1px solid var(--line);color:var(--text);transition:background .2s ease,border-color .2s ease,transform .2s ease;flex:0 0 auto}
+.icon-btn svg{width:15px;height:15px}
+.icon-btn:hover{background:#2a2a2e;border-color:var(--line-2)}
+.icon-btn:active{transform:scale(.94)}
+.icon-btn:disabled{opacity:.32;cursor:default;pointer-events:none}
+.modal-close{background:rgba(255,255,255,.07)}
+.btn-open{display:inline-flex;align-items:center;justify-content:center;gap:5px;height:36px;padding:0 14px;border-radius:999px;background:#f5f5f7;color:#0a0a0b;font-size:12.5px;font-weight:640;white-space:nowrap;flex:0 0 auto;transition:background .2s ease,transform .2s ease}
+.btn-open:hover{background:#fff;transform:translateY(-1px)}
+.btn-open svg{width:13px;height:13px}
+.btn-open .opt-sm{display:none}
+.modal-stage{position:relative;flex:1;min-height:0;background:#0b0b0d}
+.modal-stage iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#0b0b0d;display:block}
+.modal-loader{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:11px;padding:20px;background:#0d0d10;color:var(--muted);font-size:12.5px;line-height:1.5;text-align:center;overflow:hidden;transition:opacity .35s ease,visibility .35s ease}
+.modal-loader::before{content:"";position:absolute;inset:-28px;z-index:0;background-image:var(--shot,none);background-size:cover;background-position:top center;filter:blur(26px) saturate(115%);opacity:.42;transform:scale(1.04)}
+.modal-loader::after{content:"";position:absolute;inset:0;z-index:0;background:radial-gradient(65% 65% at 50% 50%,rgba(13,13,16,.56),rgba(13,13,16,.9))}
+.modal-loader>*{position:relative;z-index:1}
+.modal-loader.hide{opacity:0;visibility:hidden;pointer-events:none}
+.spinner{width:26px;height:26px;border-radius:50%;border:2px solid rgba(255,255,255,.14);border-top-color:#f5f5f7;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.loader-link{display:inline-flex;align-items:center;gap:5px;margin-top:2px;height:34px;padding:0 14px;border-radius:999px;background:#f5f5f7;color:#0a0a0a;font-size:12px;font-weight:620}
+.modal-foot{display:flex;align-items:center;gap:12px;min-height:46px;padding:9px 16px;border-top:1px solid var(--line);background:#0d0d10;flex:0 0 auto}
+.modal-foot p{flex:1;min-width:0;margin:0;font-size:12px;line-height:1.45;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tags{display:flex;gap:6px;flex:0 0 auto}
+.tag{display:inline-flex;align-items:center;height:24px;padding:0 9px;border-radius:999px;background:rgba(255,255,255,.055);border:1px solid var(--line);font-size:10.5px;color:var(--muted);white-space:nowrap}
+.foot-count,.foot-nav{display:none}
+
+/* ---------- Responsive ---------- */
+@media (min-width:1560px){
+  .grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@media (min-width:1960px){
+  .grid{grid-template-columns:repeat(5,minmax(0,1fr))}
+}
+@media (max-width:1439px) and (min-width:1024px){
+  .topbar{gap:6px}
+  .cat-tabs{gap:0}
+  .tab{height:42px;padding:0 8px;gap:5px;font-size:12.5px;border-radius:13px}
+  .tab>svg{width:15px;height:15px}
+  .tab .n{font-size:10px;margin-left:0}
+  .search{flex-basis:196px;min-width:186px}
+}
+@media (max-width:1279px) and (min-width:1024px){
+  :root{--sidebar-w:224px;--side-left:16px;--main-gap:18px}
+  .main{padding-right:20px}
+  .brand-text strong{font-size:15px}
+  .brand-text small{font-size:9px}
+  .nav-label{font-size:12px}
+  .side-foot{font-size:10px}
+  .search{flex-basis:176px;min-width:176px}
+  .hero-stats{display:none}
+}
+@media (max-width:1023px){
+  html{scrollbar-gutter:auto}
+  .sidebar{display:none}
+  .mheader{display:flex}
+  .main{margin-left:0;padding:0 18px 0;min-height:calc(100vh - 56px)}
+  .hero{padding:24px 2px 18px}
+  .hero-stats{display:none}
+  .hero h1{font-size:clamp(28px,6.4vw,42px);margin-bottom:10px}
+  .hero p{font-size:13.5px;max-width:520px}
+  .eyebrow{font-size:10px;margin-bottom:10px}
+  .topbar{order:0;top:56px;margin:0 -18px;padding:6px 14px;border-radius:0;border-left:0;border-right:0;border-top:1px solid rgba(255,255,255,.05);background:rgba(11,11,13,.88);box-shadow:0 10px 24px rgba(0,0,0,.22)}
+  .cat-tabs{padding:0;gap:0}
+  .tab{height:40px;padding:0 9px;border-radius:12px;gap:5px;font-size:12.5px}
+  .tab>svg{width:15px;height:15px}
+  .tab .n{font-size:10px;margin-left:0}
+  .search{display:none}
+  .catalog{padding:18px 0 26px}
+  .content-head{padding:0 2px 12px;align-items:center}
+  .content-head h2{font-size:20px}
+  .head-desc{display:none}
+  .grid{grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
+  .foot{padding:18px 2px 28px}
+  .modal{padding:14px}
+  .modal-badge{display:none}
+}
+@media (max-width:900px){
+  .modal-badge{display:none}
+  .tags{display:none}
+}
+@media (max-width:700px){
+  .main{padding:0 14px 0}
+  .mheader{padding:0 14px}
+  .topbar{margin:0 -14px;padding:5px 12px;top:56px}
+  .tab{height:38px;padding:0 10px;font-size:12.5px;gap:5px;border-radius:11px}
+  .tab .n{font-size:10px}
+  .catalog{padding-bottom:24px}
+  .content-head{padding-bottom:10px}
+  .hero{padding:20px 2px 16px}
+  .hero h1{font-size:clamp(28px,7.6vw,38px);letter-spacing:-.035em}
+  .hero p{font-size:13px}
+  .content-head{padding-top:2px}
+  .content-head h2{font-size:19px}
+  .head-count{height:22px;font-size:10.5px}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .card{border-radius:14px;aspect-ratio:16/10.5}
+  .card:hover{transform:none;box-shadow:inset 0 0 0 1px rgba(255,255,255,.07),0 12px 28px rgba(0,0,0,.22)}
+  .card:hover .card-img{transform:none}
+  .card-chip{top:7px;left:7px;height:22px;padding:0 7px 0 6px;gap:5px}
+  .cdot{width:5px;height:5px}
+  .chip-label{display:none}
+  .chip-code{font-size:9.5px}
+  .card-open{top:7px;right:7px;width:26px;height:26px}
+  .card-open svg{width:12px;height:12px}
+  .card-open:hover{background:rgba(12,12,15,.56);color:#fff;border-color:rgba(255,255,255,.16);transform:none}
+  .card-body{padding:9px 9px 8px 10px;gap:0}
+  .card-title{font-size:13.5px;line-height:1.28;letter-spacing:-.012em;margin:0;-webkit-line-clamp:2}
+  .card-desc,.card-peek{display:none}
+  .card::after{background:linear-gradient(180deg,rgba(0,0,0,.3) 0%,rgba(0,0,0,0) 26%,rgba(0,0,0,.24) 55%,rgba(0,0,0,.88) 100%)}
+  .empty{padding:40px 16px 36px;border-radius:18px}
+  .empty h3{font-size:17px}
+  .foot{font-size:10.5px;flex-direction:column;align-items:flex-start;gap:4px}
+  /* modal: full-screen sheet */
+  .modal{padding:0}
+  .modal-card{width:100%;height:100vh;height:100dvh;border-radius:0;border:0;transform:translateY(22px)}
+  .modal-head{min-height:56px;padding:8px 10px 8px 12px;gap:8px}
+  .modal-titles h2{font-size:14.5px}
+  .modal-titles span{font-size:10.5px}
+  .modal-nav{display:none}
+  .btn-open{padding:0 12px;height:36px;font-size:12px}
+  .btn-open .opt-lg{display:none}
+  .btn-open .opt-sm{display:inline}
+  .modal-foot{gap:10px;padding:8px 10px 8px 12px;min-height:46px}
+  .foot-count{display:inline;font-size:11px;color:var(--dim);font-variant-numeric:tabular-nums;flex:0 0 auto}
+  .modal-foot p{font-size:11.5px}
+  .foot-nav{display:flex;gap:5px;flex:0 0 auto}
+  .foot-nav .icon-btn{width:32px;height:32px}
+}
+@media (max-width:359px){
+  .grid{grid-template-columns:1fr}
 }
 @media (prefers-reduced-motion:reduce){
-  *,*::before,*::after{animation:none!important;transition:none!important}
   html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
 </style>
 </head>
 <body>
-<header class="top">
-  <div class="wrap top-inner">
-    <a class="brand" href="#top"><span class="brand-mark">W</span>网站图鉴 <small>Website Atlas</small></a>
-    <div class="top-meta"><span id="topCount"></span><span class="mode-pill"><i class="mode-dot"></i><span id="modeText">本地预览</span></span></div>
-  </div>
-</header>
+<a class="skip-link" href="#catalog">跳到网站列表</a>
+<noscript><p style="padding:24px;text-align:center;color:#f5f5f7">请启用 JavaScript 以浏览 37 个网站图鉴。</p></noscript>
 
-<section class="hero" id="top">
-  <div class="wrap">
-    <h1>网站图鉴</h1>
-    <p>37 个静态网站 · 6 个分类 · 点击卡片可实时预览或打开完整站点</p>
-  </div>
-</section>
+<div class="app" id="app">
+  <aside class="sidebar" aria-label="分类与视觉封面">
+    <a class="brand" href="./" aria-label="网站图鉴 · 返回全部网站">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="2.4" fill="#0a0a0b"/><rect x="13" y="3" width="8" height="8" rx="2.4" fill="#0a0a0b"/><rect x="3" y="13" width="8" height="8" rx="2.4" fill="#0a0a0b"/><rect x="13" y="13" width="8" height="8" rx="2.4" fill="#0a84ff"/></svg>
+      </span>
+      <span class="brand-text"><strong>网站图鉴</strong><small>Website Atlas · Vol.12</small></span>
+    </a>
+    <div class="nav-head"><span>探索分类</span><span>6 个分类</span></div>
+    <nav class="nav" id="sideNav" aria-label="按分类筛选"></nav>
+    <div class="side-foot"><span class="live-dot" aria-hidden="true"></span><span>真实截图 · 实时预览</span></div>
+  </aside>
 
-<div class="controls">
-  <div class="wrap controls-inner">
-    <div class="chips" id="chips"></div>
-    <div class="search">
-      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-      <input id="q" type="search" placeholder="搜索网站名称或主题…" autocomplete="off">
+  <header class="mheader" id="mHeader">
+    <a class="brand" href="./" aria-label="网站图鉴 · 返回全部网站">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="2.4" fill="#0a0a0b"/><rect x="13" y="3" width="8" height="8" rx="2.4" fill="#0a0a0b"/><rect x="3" y="13" width="8" height="8" rx="2.4" fill="#0a0a0b"/><rect x="13" y="13" width="8" height="8" rx="2.4" fill="#0a84ff"/></svg>
+      </span>
+      <span class="brand-text"><strong>网站图鉴</strong><small>Website Atlas</small></span>
+    </a>
+    <div class="m-actions">
+      <button class="m-icon-btn" id="mSearchBtn" type="button" aria-label="搜索网站" aria-expanded="false" aria-controls="mSearch">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      </button>
     </div>
-  </div>
-</div>
+  </header>
 
-<main class="wrap sections">
-  <div id="sections"></div>
-  <div class="empty" id="empty">没有找到匹配的网站，换个关键词试试。</div>
-</main>
+  <main class="main">
+    <section class="hero" aria-labelledby="heroTitle">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="live-dot" aria-hidden="true"></span><span class="eyebrow-en">Website Atlas</span><i class="eyebrow-sep" aria-hidden="true"></i><span class="eyebrow-cn">静态网站视觉索引</span></div>
+        <h1 id="heroTitle">37 个网站，一屏看尽。</h1>
+        <p>真实首页截图、按主题分类，点击任意卡片即可<strong>实时预览</strong>，也可以直达完整站点。</p>
+      </div>
+      <div class="hero-stats" aria-label="网站总数与分类数">
+        <div class="stat"><b id="statSites">37</b><span>个网站</span></div>
+        <div class="stat"><b id="statCats">6</b><span>个分类</span></div>
+      </div>
+    </section>
 
-<footer>
-  <div class="wrap footer-inner">
-    <div>网站图鉴 · Website Atlas — 37 个静态网站的可视化索引</div>
-    <div>截图来自各站点首页</div>
-  </div>
-</footer>
-
-<div class="modal" id="modal" aria-hidden="true" role="dialog" aria-label="网站实时预览">
-  <div class="modal-backdrop" data-close></div>
-  <div class="modal-card">
-    <div class="modal-head">
-      <strong id="mTitle"></strong>
-      <div class="modal-actions">
-        <a class="btn" id="mOpen" target="_blank" rel="noopener noreferrer">新窗口打开 ↗</a>
-        <button class="btn" data-close>关闭</button>
+    <div class="topbar">
+      <div class="cat-tabs" id="catTabs" role="group" aria-label="按分类筛选"></div>
+      <div class="search" role="search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="q" type="search" placeholder="搜索 37 个网站…" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="搜索网站名称、主题或关键词">
+        <button class="search-clear" id="qClear" type="button" aria-label="清除搜索" hidden>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+        <kbd id="qKbd" aria-hidden="true">⌘K</kbd>
       </div>
     </div>
-    <iframe id="mFrame" title="网站实时预览" loading="lazy"></iframe>
-    <div class="modal-note">预览仅展示网站首页；完整交互与多页面请点击「新窗口打开」。</div>
+
+    <section class="catalog" id="catalog" tabindex="-1" aria-labelledby="listTitle">
+      <div class="content-head">
+        <div class="head-title">
+          <h2 id="listTitle">全部网站</h2>
+          <span class="head-count" id="listCount">37 个网站</span>
+        </div>
+        <p class="head-desc" id="listDesc">6 个分类 · 37 个静态网站的视觉索引</p>
+      </div>
+      <div class="grid" id="grid"></div>
+      <div class="empty" id="empty" hidden>
+        <div class="empty-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/><path d="M8.5 11h5"/></svg>
+        </div>
+        <h3>没有找到匹配的网站</h3>
+        <p id="emptyText">换个更短的关键词试试，或者浏览全部网站。</p>
+        <div class="empty-actions">
+          <button class="btn-primary" id="emptyClear" type="button">清除搜索</button>
+          <button class="btn-ghost" id="emptyAll" type="button">浏览全部 37 个网站</button>
+        </div>
+        <div class="empty-sug">
+          <span>试试</span>
+          <button class="sug" type="button" data-sug="汽车">汽车</button>
+          <button class="sug" type="button" data-sug="游戏">游戏</button>
+          <button class="sug" type="button" data-sug="副业">副业</button>
+          <button class="sug" type="button" data-sug="AI">AI</button>
+          <button class="sug" type="button" data-sug="设计">设计</button>
+          <button class="sug" type="button" data-sug="作品集">作品集</button>
+        </div>
+      </div>
+    </section>
+
+    <footer class="foot">
+      <span><strong>网站图鉴 · Website Atlas</strong> — 37 个静态网站的可视化索引</span>
+      <span>截图来自各站点首页 · 更新于 2026.12</span>
+    </footer>
+  </main>
+
+  <div class="msearch" id="mSearch" hidden>
+    <div class="m-search-field">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="mq" type="search" placeholder="搜索网站名称或主题…" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="搜索网站名称、主题或关键词">
+      <button class="search-clear" id="mqClear" type="button" aria-label="清除搜索" hidden>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <button class="msearch-cancel" id="mSearchCancel" type="button">取消</button>
   </div>
 </div>
+
+<div class="modal" id="modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+  <div class="modal-backdrop" data-close></div>
+  <div class="modal-card" id="modalCard" tabindex="-1">
+    <header class="modal-head">
+      <span class="modal-badge" id="mBadge"><i class="cdot"></i><span id="mCode">D01</span><span id="mBadgeLabel">设计研究</span></span>
+      <div class="modal-titles">
+        <h2 id="mTitle"></h2>
+        <span id="mSub"></span>
+      </div>
+      <div class="modal-nav">
+        <span class="modal-count" id="mCount">1 / 37</span>
+        <button class="icon-btn" id="mPrev" type="button" aria-label="上一个网站" title="上一个（←）">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+        </button>
+        <button class="icon-btn" id="mNext" type="button" aria-label="下一个网站" title="下一个（→）">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
+        </button>
+      </div>
+      <a class="btn-open" id="mOpen" href="#" target="_blank" rel="noopener noreferrer">
+        <span class="opt-lg">打开完整站点</span><span class="opt-sm">打开</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+      </a>
+      <button class="icon-btn modal-close" id="mClose" type="button" aria-label="关闭预览" title="关闭（Esc）">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </header>
+    <div class="modal-stage">
+      <div class="modal-loader" id="mLoader">
+        <span class="spinner" aria-hidden="true"></span>
+        <span id="mLoaderText">正在载入实时预览…</span>
+        <a class="loader-link" id="mLoaderOpen" href="#" target="_blank" rel="noopener noreferrer" hidden>在新窗口打开 ↗</a>
+      </div>
+      <iframe id="mFrame" title="网站实时预览" src="about:blank" allow="fullscreen"></iframe>
+    </div>
+    <footer class="modal-foot">
+      <span class="foot-count" id="mFootCount">1 / 37</span>
+      <p id="mDesc"></p>
+      <div class="tags" id="mTags"></div>
+      <div class="foot-nav">
+        <button class="icon-btn" id="mPrevFoot" type="button" aria-label="上一个网站">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+        </button>
+        <button class="icon-btn" id="mNextFoot" type="button" aria-label="下一个网站">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
+        </button>
+      </div>
+    </footer>
+  </div>
+</div>
+
+<div class="sr-only" id="srStatus" role="status" aria-live="polite"></div>
 
 <script>
-const SITES = [
-  {slug:'china-ev-sites-study', title:'汽车官网图鉴', en:'China EV Sites Study', cat:'design', desc:'19 个汽车品牌官网的设计研究档案，含 14 个非官方前端复刻、16 组设计规范与全球参考。'},
-  {slug:'design-spec-atlas', title:'网站设计规范图谱', en:'Design Spec Atlas', cat:'design', desc:'614 份网站设计规范与真实首页图库，计算样式自动提取、背景质感采样与横向对比。'},
-  {slug:'folio-atlas', title:'全球 3D 作品集图鉴', en:'Folio Atlas', cat:'design', desc:'500 个 3D 作品集站点图鉴：技术栈识别、49 个可读源码项目与 36 条学习资源。'},
-  {slug:'form-design-index', title:'形序 · 全球设计系统索引', en:'Form Design Index', cat:'design', desc:'569 条设计资料，覆盖中国、海外与精选设计系统，可检索 18,802 个 GitHub 项目。'},
-  {slug:'age-friendly-atlas', title:'适老化产品手册', en:'Age-Friendly Atlas', cat:'design', desc:'先调到 72 岁，再看你做的页面：模拟器、对比度工具、标准对照与十个常见坑。'},
-  {slug:'appleslides-replica', title:'Apple Slides 演示图库', en:'Apple Slides Study Replica', cat:'replica', desc:'Apple 发布会幻灯片页面的静态学习复刻，便当格布局与时间/分类筛选。'},
-  {slug:'koyoi-replica', title:'Koyoi 今宵 · 纸艺小镇', en:'Koyoi Replica', cat:'replica', desc:'输入一句话，让整座音乐盒里的纸艺小镇回应你；已获原作者授权的静态复刻。'},
-  {slug:'oil-book-replica', title:'Oil Book 首页复刻', en:'Oil Book Study Replica', cat:'replica', desc:'AI 实战指南站首页的静态学习复刻，保留视觉排版与阅读主题切换。'},
-  {slug:'lottie-rive-motion-pack', title:'Motion Pack 12 · 微动效素材包', en:'Lottie / Rive Motion Pack', cat:'tool', desc:'12 个可交互 Lottie 微动效素材，附实时预览台、接入代码与三道质检记录。'},
-  {slug:'ai-atlas', title:'AI ATLAS · 全球 AI 精品图鉴', en:'AI Atlas', cat:'tool', desc:'302 个 AI 网站、模型、Skill、工作流、MCP、CLI 与排行榜的可视化画廊。'},
-  {slug:'ai-game-remakes-visual', title:'AI 游戏复刻目录', en:'AI Game Remakes Visual', cat:'tool', desc:'带缩略图、玩法说明与直达链接的 AI 制作 / 复刻游戏可视化目录，数据可回溯源码。'},
-  {slug:'side-hustle-atlas', title:'副业图鉴 · Side Hustle Atlas', en:'Side Hustle Atlas', cat:'business', desc:'19 份副业榜单、181 项副业逐条拆解、46 个开源项目与五地副业数据。'},
-  {slug:'fuye-atlas', title:'副业图谱 · Fuye Atlas', en:'Fuye Atlas', cat:'business', desc:'60 个副业方向 × 83 个 GitHub 项目实测数据 × 9 组全球榜单，数据可重跑。'},
-  {slug:'stall-guide', title:'摆摊指南', en:'Stall Guide', cat:'business', desc:'14 篇实战手册、六大洲 18 城市集案例、GitHub 项目与 7 个经营工具。'},
-  {slug:'problem-economy', title:'赚钱，是解决问题', en:'The Problem Economy', cat:'business', desc:'一份关于问题、价值与不确定性的科学手册。'},
-  {slug:'income-decision-site', title:'收入决策站', en:'Income Decision Site', cat:'business', desc:'赚钱路径、失败案例与思维模型的研究与可点击原型，含接单测算器。'},
-  {slug:'xianyu-niche-validator', title:'闲鱼细分市场验证台', en:'Xianyu Niche Validator', cat:'business', desc:'证据阶梯与本地手动抽样工具，帮你判断一个细分需求是否值得验证。'},
-  {slug:'github-side-projects', title:'GitHub 副业项目图鉴', en:'GitHub Side Projects', cat:'business', desc:'2,000 个 GitHub 产品与源码，11 个方向、91 个细分、181 项副业索引。'},
-  {slug:'zhixing-education', title:'知性 · 身体与成长', en:'Zhixing Education', cat:'knowledge', desc:'分龄性教育与健康知识科普站：身体认识、关系边界、安全与健康知识。'},
-  {slug:'overseas-subscription-atlas', title:'海外订阅图鉴', en:'Overseas Subscription Atlas', cat:'knowledge', desc:'海外订阅流程可视化图鉴：网络工具、账号隔离、Apple ID / 谷歌账号、礼品卡兑换与避坑清单。'},
-  {slug:'game-interaction-portfolio', title:'游戏交互设计作品集', en:'Game Interaction Portfolio', cat:'portfolio', desc:'游戏交互设计 / 游戏策划作品集：项目案例、能力方法与经历展示。'},
-  {slug:'hmi-pattern-library', title:'HMI Atlas · 座舱交互模式库', en:'HMI Atlas · Pattern Library', cat:'design', desc:'80 条 HMI 模式、17 个 AI Agent 阶段与全球参考资料，智能座舱交互模式库。'},
-  {slug:'hmi-design-knowledge', title:'智能座舱交互设计指南', en:'HMI Design Knowledge', cat:'design', desc:'汽车 HMI 交互设计指南：设计模块、练习、作品集与岗位来源。'},
-  {slug:'hmi-folio', title:'HMI Folio · 全球车载设计师作品集', en:'HMI Folio', cat:'design', desc:'全球车载 HMI 设计师作品集目录：项目直链、GitHub 参考与设计资料。'},
-  {slug:'career-skill-atlas', title:'职图 Atlas · 全球职业能力地图', en:'Career Skill Atlas', cat:'business', desc:'中文职业与企业价值查询工具：全球职业能力地图。'},
-  {slug:'ludos', title:'LUDOS · 游戏玩法知识库', en:'LUDOS', cat:'design', desc:'64 个玩法机制、六层结构、组合反应堆与多平台榜单。'},
-  {slug:'social-casino-teardown', title:'休闲博彩拆解', en:'Social Casino Teardown', cat:'design', desc:'10 款游戏 × 9 个模型 × 42 个维度的痛点与策略拆解，430 个判断标注证据等级。'},
-  {slug:'game-interaction-atlas', title:'游戏交互设计知识库', en:'Game Interaction Atlas', cat:'design', desc:'从玩家意图到系统反馈：交互实验、游戏案例与评审工具。'},
-  {slug:'indie-mechanic-table', title:'机制周期表', en:'Indie Mechanic Table', cat:'design', desc:'36 个独立游戏通用机制、20 条配对规则与设计简报导出。'},
-  {slug:'design-atlas', title:'Design Atlas · 设计灵感库', en:'Design Atlas', cat:'design', desc:'Apple 风格设计参考图鉴，全球作品集研究与设计灵感库。'},
-  {slug:'orbit-blog', title:'ORBIT 轨道日志', en:'Orbit Blog', cat:'knowledge', desc:'关于设计、工程与 AI 的独立博客与知识库。'},
-  {slug:'unmet-needs-wall', title:'消费者未满足需求墙', en:'Unmet Needs Wall', cat:'business', desc:'六类差评贴上墙：评论归类、跨品牌判定与抽样核验。'},
-  {slug:'ecom-true-profit', title:'真实电商利润台', en:'Ecom True Profit', cat:'business', desc:'平台费、广告与退货之后，一件商品还剩多少利润。'},
-  {slug:'complaint-cluster-local-tools', title:'抱怨小票 · 差评聚类工具', en:'Complaint Cluster Local Tools', cat:'business', desc:'把差评变成更简单的本地小工具机会，本地抱怨分拣机。'},
-  {slug:'neon-talk-cards', title:'今晚聊什么 · 社交话题卡', en:'Neon Talk Cards', cat:'knowledge', desc:'100 张原创社交话题卡与抽卡台。'},
-  {slug:'her-archive-gallery', title:'她的四季 · Her Archive', en:'Her Archive Gallery', cat:'portfolio', desc:'私人影像典藏馆：日常烟火、高光舞台、旅途城市与静谧情绪。'},
-  {slug:'side-income-atlas', title:'副业与收入图鉴', en:'Side Income Atlas', cat:'business', desc:'整合收入决策、闲鱼市场验证、副业图鉴、副业图谱、摆摊指南、问题经济学与 GitHub 项目库的统一入口。'},
-];
-const CATS = [
-  ['design','设计研究','汽车、3D、设计规范、座舱与游戏交互'],
-  ['business','副业与经营','副业、摆摊、收入决策、市场验证与项目库'],
-  ['tool','工具与图鉴','微动效、AI 与游戏目录'],
-  ['replica','复刻与互动','授权或学习用途的静态复刻'],
-  ['knowledge','知识科普','健康、订阅与独立写作'],
-  ['portfolio','作品集','个人作品与影像档案']
-];
-const CAT_LABEL = Object.fromEntries(CATS.map(([id,label]) => [id,label]));
-const IS_LOCAL = location.hostname === '127.0.0.1' || location.hostname === 'localhost';
-const LOCAL_PATHS = {
-  'form-design-index':'/form-design-index/docs/',
-  'game-interaction-portfolio':'http://127.0.0.1:8766/game-interaction-portfolio/',
-  'ludos':'/ludos/docs/',
-  'her-archive-gallery':'http://127.0.0.1:8765/_preview-her-archive/'
-};
-function siteHref(s){
-  if (IS_LOCAL) return LOCAL_PATHS[s.slug] || ('/' + s.slug + '/');
-  return 'https://linjunwu985-alt.github.io/' + s.slug + '/';
-}
-const sectionsEl = document.getElementById('sections');
-const chipsEl = document.getElementById('chips');
-const emptyEl = document.getElementById('empty');
-const qEl = document.getElementById('q');
-let query = '';
+(function(){
+  'use strict';
 
-function cardHTML(s, showCat){
-  const href = siteHref(s);
-  return `<article class="card">
-    <div class="shot" data-preview="${s.slug}"><img src="shots/${s.slug}.jpg" alt="${s.title} 首页截图" loading="lazy"></div>
-    <div class="body">
-      <h3><a href="${href}" target="_blank" rel="noopener noreferrer">${s.title}</a></h3>
-      <p>${s.desc}</p>
-      <div class="card-foot">
-        ${showCat ? `<span class="cat-mini">${CAT_LABEL[s.cat] || ''}</span>` : ''}
-        <span class="actions">
-          <button class="btn" data-preview="${s.slug}">预览</button>
-          <a class="btn primary" href="${href}" target="_blank" rel="noopener noreferrer">打开 ↗</a>
-        </span>
-      </div>
-    </div>
-  </article>`;
-}
+  /* ---------- Icons ---------- */
+  var PATHS = {
+    all:'<rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/>',
+    design:'<circle cx="12" cy="12" r="9"/><path d="m15.6 8.4-2.1 5.1-5.1 2.1 2.1-5.1 5.1-2.1Z"/>',
+    business:'<path d="M3 17.5 9 11l4 4 7.5-8"/><path d="M15 7h5.5v5.5"/>',
+    tool:'<path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 12.5 9 5 9-5"/><path d="m3 16.5 9 5 9-5"/>',
+    replica:'<rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15.5v-9A2.5 2.5 0 0 1 7.5 4h9"/>',
+    knowledge:'<path d="M12 6.5C10 4.9 7.3 4.2 3.5 4.2v13.6c3.8 0 6.5.7 8.5 2.3 2-1.6 4.7-2.3 8.5-2.3V4.2c-3.8 0-6.5.7-8.5 2.3Z"/><path d="M12 6.5V20"/>',
+    portfolio:'<rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="8.5" cy="9.5" r="1.6"/><path d="m4 17 4.5-4 3.5 3 2.5-2 4.5 4"/>'
+  };
+  function iconSVG(cat){
+    return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (PATHS[cat.id] || PATHS.all) + '</svg>';
+  }
+  var ICON_X = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>';
+  var ICON_SEARCH = '<svg class="q-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>';
+  var ICON_OPEN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>';
+  var ICON_EYE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/></svg>';
 
-function render(){
-  const q = query.trim().toLowerCase();
-  if (q) {
-    const list = SITES.filter(s => [s.title, s.en, s.desc, CAT_LABEL[s.cat] || ''].join(' ').toLowerCase().includes(q));
-    emptyEl.style.display = list.length ? 'none' : 'block';
-    sectionsEl.innerHTML = list.length ? `<section class="cat-section">
-      <div class="cat-head"><h2>搜索结果</h2><span class="cat-count">${list.length} 个网站</span></div>
-      <div class="grid">${list.map(s => cardHTML(s, true)).join('')}</div>
-    </section>` : '';
-  } else {
-    emptyEl.style.display = 'none';
-    sectionsEl.innerHTML = CATS.map(([id, label, desc]) => {
-      const list = SITES.filter(s => s.cat === id);
-      if (!list.length) return '';
-      return `<section class="cat-section" id="cat-${id}">
-        <div class="cat-head"><h2>${label}</h2><span class="cat-count">${list.length} 个网站</span><span class="cat-desc">${desc}</span></div>
-        <div class="grid">${list.map(s => cardHTML(s, false)).join('')}</div>
-      </section>`;
+  /* ---------- Content ---------- */
+  var CATS = [
+    {id:'all', label:'全部', nav:'全部网站', en:'All', desc:'6 个分类 · 37 个静态网站的视觉索引', color:'#0a84ff', cover:'covers/all.jpg'},
+    {id:'design', label:'设计研究', nav:'设计研究', en:'Design', desc:'汽车、3D、设计规范、座舱与游戏交互', color:'#64d2ff', cover:'covers/design.jpg'},
+    {id:'business', label:'副业与经营', nav:'副业与经营', en:'Business', desc:'副业、摆摊、收入决策、市场验证与项目库', color:'#ff9f0a', cover:'covers/business.jpg'},
+    {id:'tool', label:'工具与图鉴', nav:'工具与图鉴', en:'Tools', desc:'微动效、AI 与游戏目录', color:'#bf5af2', cover:'covers/tool.jpg'},
+    {id:'replica', label:'复刻与互动', nav:'复刻与互动', en:'Replica', desc:'授权或学习用途的静态复刻', color:'#30d158', cover:'covers/replica.jpg'},
+    {id:'knowledge', label:'知识科普', nav:'知识科普', en:'Knowledge', desc:'健康、订阅与独立写作', color:'#ffd60a', cover:'covers/knowledge.jpg'},
+    {id:'portfolio', label:'作品集', nav:'作品集', en:'Portfolio', desc:'个人作品与影像档案', color:'#ff375f', cover:'covers/portfolio.jpg'}
+  ];
+
+  var SITES = [
+    /* 设计研究 */
+    {slug:'china-ev-sites-study', code:'D01', title:'汽车官网图鉴', en:'China EV Sites Study', cat:'design', desc:'19 个汽车品牌官网的设计研究档案，含 14 个非官方前端复刻、16 组设计规范与全球参考。', tags:['汽车官网','设计研究','前端复刻']},
+    {slug:'design-spec-atlas', code:'D02', title:'网站设计规范图谱', en:'Design Spec Atlas', cat:'design', desc:'614 份网站设计规范与真实首页图库，计算样式自动提取、背景质感采样与横向对比。', tags:['设计规范','样式提取','首页图库']},
+    {slug:'folio-atlas', code:'D03', title:'全球 3D 作品集图鉴', en:'Folio Atlas', cat:'design', desc:'500 个 3D 作品集站点图鉴：技术栈识别、49 个可读源码项目与 36 条学习资源。', tags:['3D 作品集','技术栈','WebGL']},
+    {slug:'form-design-index', code:'D04', title:'形序 · 全球设计系统索引', en:'Form Design Index', cat:'design', desc:'569 条设计资料，覆盖中国、海外与精选设计系统，可检索 18,802 个 GitHub 项目。', tags:['设计系统','设计资源','GitHub']},
+    {slug:'age-friendly-atlas', code:'D05', title:'适老化产品手册', en:'Age-Friendly Atlas', cat:'design', desc:'先调到 72 岁，再看你做的页面：模拟器、对比度工具、标准对照与十个常见坑。', tags:['适老化','无障碍','对比度']},
+    {slug:'hmi-pattern-library', code:'D06', title:'HMI Atlas · 座舱交互模式库', en:'HMI Atlas · Pattern Library', cat:'design', desc:'80 条 HMI 模式、17 个 AI Agent 阶段与全球参考资料，智能座舱交互模式库。', tags:['HMI','智能座舱','模式库']},
+    {slug:'hmi-design-knowledge', code:'D07', title:'智能座舱交互设计指南', en:'HMI Design Knowledge', cat:'design', desc:'汽车 HMI 交互设计指南：设计模块、练习、作品集与岗位来源。', tags:['HMI','交互设计','学习指南']},
+    {slug:'hmi-folio', code:'D08', title:'HMI Folio · 全球车载设计师作品集', en:'HMI Folio', cat:'design', desc:'全球车载 HMI 设计师作品集目录：项目直链、GitHub 参考与设计资料。', tags:['HMI','车载设计','作品集']},
+    {slug:'ludos', code:'D09', title:'LUDOS · 游戏玩法知识库', en:'LUDOS', cat:'design', desc:'64 个玩法机制、六层结构、组合反应堆与多平台榜单。', tags:['游戏玩法','机制库','游戏设计']},
+    {slug:'social-casino-teardown', code:'D10', title:'休闲博彩拆解', en:'Social Casino Teardown', cat:'design', desc:'10 款游戏 × 9 个模型 × 42 个维度的痛点与策略拆解，430 个判断标注证据等级。', tags:['休闲游戏','博彩拆解','证据分级']},
+    {slug:'game-interaction-atlas', code:'D11', title:'游戏交互设计知识库', en:'Game Interaction Atlas', cat:'design', desc:'从玩家意图到系统反馈：交互实验、游戏案例与评审工具。', tags:['游戏交互','实验案例','评审工具']},
+    {slug:'indie-mechanic-table', code:'D12', title:'机制周期表', en:'Indie Mechanic Table', cat:'design', desc:'36 个独立游戏通用机制、20 条配对规则与设计简报导出。', tags:['独立游戏','机制设计','周期表']},
+    {slug:'design-atlas', code:'D13', title:'Design Atlas · 设计灵感库', en:'Design Atlas', cat:'design', desc:'Apple 风格设计参考图鉴，全球作品集研究与设计灵感库。', tags:['设计灵感','Apple 风格','作品集']},
+
+    /* 副业与经营 */
+    {slug:'side-hustle-atlas', code:'B01', title:'副业图鉴 · Side Hustle Atlas', en:'Side Hustle Atlas', cat:'business', desc:'19 份副业榜单、181 项副业逐条拆解、46 个开源项目与五地副业数据。', tags:['副业榜单','开源项目','逐条拆解']},
+    {slug:'fuye-atlas', code:'B02', title:'副业图谱 · Fuye Atlas', en:'Fuye Atlas', cat:'business', desc:'60 个副业方向 × 83 个 GitHub 项目实测数据 × 9 组全球榜单，数据可重跑。', tags:['副业方向','GitHub','实测数据']},
+    {slug:'stall-guide', code:'B03', title:'摆摊指南', en:'Stall Guide', cat:'business', desc:'14 篇实战手册、六大洲 18 城市集案例、GitHub 项目与 7 个经营工具。', tags:['摆摊','经营手册','城市集']},
+    {slug:'problem-economy', code:'B04', title:'赚钱，是解决问题', en:'The Problem Economy', cat:'business', desc:'一份关于问题、价值与不确定性的科学手册。', tags:['问题经济','价值判断','思维模型']},
+    {slug:'income-decision-site', code:'B05', title:'收入决策站', en:'Income Decision Site', cat:'business', desc:'赚钱路径、失败案例与思维模型的研究与可点击原型，含接单测算器。', tags:['收入决策','接单测算','可点击原型']},
+    {slug:'xianyu-niche-validator', code:'B06', title:'闲鱼细分市场验证台', en:'Xianyu Niche Validator', cat:'business', desc:'证据阶梯与本地手动抽样工具，帮你判断一个细分需求是否值得验证。', tags:['闲鱼','市场验证','抽样工具']},
+    {slug:'github-side-projects', code:'B07', title:'GitHub 副业项目图鉴', en:'GitHub Side Projects', cat:'business', desc:'2,000 个 GitHub 产品与源码，11 个方向、91 个细分、181 项副业索引。', tags:['GitHub','副业项目','产品源码']},
+    {slug:'career-skill-atlas', code:'B08', title:'职图 Atlas · 全球职业能力地图', en:'Career Skill Atlas', cat:'business', desc:'中文职业与企业价值查询工具：全球职业能力地图。', tags:['职业地图','能力模型','查询工具']},
+    {slug:'unmet-needs-wall', code:'B09', title:'消费者未满足需求墙', en:'Unmet Needs Wall', cat:'business', desc:'六类差评贴上墙：评论归类、跨品牌判定与抽样核验。', tags:['用户需求','差评分析','评论归类']},
+    {slug:'ecom-true-profit', code:'B10', title:'真实电商利润台', en:'Ecom True Profit', cat:'business', desc:'平台费、广告与退货之后，一件商品还剩多少利润。', tags:['电商利润','成本测算','定价']},
+    {slug:'complaint-cluster-local-tools', code:'B11', title:'抱怨小票 · 差评聚类工具', en:'Complaint Cluster Local Tools', cat:'business', desc:'把差评变成更简单的本地小工具机会，本地抱怨分拣机。', tags:['差评聚类','本地工具','需求发现']},
+    {slug:'side-income-atlas', code:'B12', title:'副业与收入图鉴', en:'Side Income Atlas', cat:'business', desc:'整合收入决策、闲鱼市场验证、副业图鉴、副业图谱、摆摊指南、问题经济学与 GitHub 项目库的统一入口。', tags:['收入导航','副业合集','统一入口']},
+
+    /* 工具与图鉴 */
+    {slug:'lottie-rive-motion-pack', code:'T01', title:'Motion Pack 12 · 微动效素材包', en:'Lottie / Rive Motion Pack', cat:'tool', desc:'12 个可交互 Lottie 微动效素材，附实时预览台、接入代码与三道质检记录。', tags:['Lottie','Rive','微动效']},
+    {slug:'ai-atlas', code:'T02', title:'AI ATLAS · 全球 AI 精品图鉴', en:'AI Atlas', cat:'tool', desc:'302 个 AI 网站、模型、Skill、工作流、MCP、CLI 与排行榜的可视化画廊。', tags:['AI 工具','模型','MCP']},
+    {slug:'ai-game-remakes-visual', code:'T03', title:'AI 游戏复刻目录', en:'AI Game Remakes Visual', cat:'tool', desc:'带缩略图、玩法说明与直达链接的 AI 制作 / 复刻游戏可视化目录，数据可回溯源码。', tags:['AI 游戏','游戏目录','源码可溯']},
+
+    /* 复刻与互动 */
+    {slug:'appleslides-replica', code:'R01', title:'Apple Slides 演示图库', en:'Apple Slides Study Replica', cat:'replica', desc:'Apple 发布会幻灯片页面的静态学习复刻，便当格布局与时间/分类筛选。', tags:['Apple Slides','便当格','静态复刻']},
+    {slug:'koyoi-replica', code:'R02', title:'Koyoi 今宵 · 纸艺小镇', en:'Koyoi Replica', cat:'replica', desc:'输入一句话，让整座音乐盒里的纸艺小镇回应你；已获原作者授权的静态复刻。', tags:['Koyoi','纸艺小镇','互动场景']},
+    {slug:'oil-book-replica', code:'R03', title:'Oil Book 首页复刻', en:'Oil Book Study Replica', cat:'replica', desc:'AI 实战指南站首页的静态学习复刻，保留视觉排版与阅读主题切换。', tags:['Oil Book','AI 写作','阅读主题']},
+
+    /* 知识科普 */
+    {slug:'zhixing-education', code:'K01', title:'知性 · 身体与成长', en:'Zhixing Education', cat:'knowledge', desc:'分龄性教育与健康知识科普站：身体认识、关系边界、安全与健康知识。', tags:['性教育','健康科普','分龄内容']},
+    {slug:'overseas-subscription-atlas', code:'K02', title:'海外订阅图鉴', en:'Overseas Subscription Atlas', cat:'knowledge', desc:'海外订阅流程可视化图鉴：网络工具、账号隔离、Apple ID / 谷歌账号、礼品卡兑换与避坑清单。', tags:['海外订阅','账号隔离','避坑清单']},
+    {slug:'orbit-blog', code:'K03', title:'ORBIT 轨道日志', en:'Orbit Blog', cat:'knowledge', desc:'关于设计、工程与 AI 的独立博客与知识库。', tags:['独立博客','设计工程','AI 写作']},
+    {slug:'neon-talk-cards', code:'K04', title:'今晚聊什么 · 社交话题卡', en:'Neon Talk Cards', cat:'knowledge', desc:'100 张原创社交话题卡与抽卡台。', tags:['社交话题','话题卡','抽卡台']},
+
+    /* 作品集 */
+    {slug:'game-interaction-portfolio', code:'P01', title:'游戏交互设计作品集', en:'Game Interaction Portfolio', cat:'portfolio', desc:'游戏交互设计 / 游戏策划作品集：项目案例、能力方法与经历展示。', tags:['游戏交互','作品集','游戏策划']},
+    {slug:'her-archive-gallery', code:'P02', title:'她的四季 · Her Archive', en:'Her Archive Gallery', cat:'portfolio', desc:'私人影像典藏馆：日常烟火、高光舞台、旅途城市与静谧情绪。', tags:['影像典藏','私人图库','摄影']}
+  ];
+
+  var CAT_BY_ID = {};
+  CATS.forEach(function(c){ CAT_BY_ID[c.id] = c; });
+  var COUNTS = { all: SITES.length };
+  CATS.forEach(function(c){ if(c.id !== 'all') COUNTS[c.id] = SITES.filter(function(s){ return s.cat === c.id; }).length; });
+  SITES.forEach(function(s){
+    s._hay = [s.code, s.title, s.en, s.desc, CAT_BY_ID[s.cat].label, s.cat, s.tags.join(' ')].join(' ').toLowerCase();
+  });
+
+  /* ---------- Helpers ---------- */
+  var REDUCE = false;
+  try { REDUCE = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch(e){}
+  function esc(v){
+    return String(v).replace(/[&<>"']/g, function(ch){
+      return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch];
+    });
+  }
+  function $(id){ return document.getElementById(id); }
+  var SITE_BASE = 'https://linjunwu985-alt.github.io/';
+  var IS_LOCAL_HOST = location.hostname === '127.0.0.1' || location.hostname === 'localhost';
+  var LOCAL_PREVIEW = IS_LOCAL_HOST && new URLSearchParams(location.search).has('local');
+  var LOCAL_PATHS = {
+    'form-design-index':'/form-design-index/docs/',
+    'game-interaction-portfolio':'http://127.0.0.1:8766/game-interaction-portfolio/',
+    'ludos':'/ludos/docs/',
+    'her-archive-gallery':'http://127.0.0.1:8765/_preview-her-archive/'
+  };
+  function siteHref(s){
+    if (LOCAL_PREVIEW) return LOCAL_PATHS[s.slug] || ('/' + s.slug + '/');
+    return SITE_BASE + s.slug + '/';
+  }
+  function siteHost(s){
+    var href = siteHref(s);
+    if (/^https?:\/\//i.test(href)) {
+      try { return new URL(href).host; } catch(e){}
+    }
+    return '本地预览';
+  }
+
+  /* ---------- State ---------- */
+  var params = new URLSearchParams(location.search);
+  var initialCat = params.get('cat');
+  var state = {
+    cat: CAT_BY_ID[initialCat] ? initialCat : 'all',
+    query: params.get('q') || ''
+  };
+  var currentList = [];
+  var gridEl = $('grid');
+  var emptyEl = $('empty');
+
+  /* ---------- Elements ---------- */
+  var app = $('app');
+  var sideNav = $('sideNav');
+  var catTabs = $('catTabs');
+  var qEl = $('q');
+  var qClear = $('qClear');
+  var qKbd = $('qKbd');
+  var mqEl = $('mq');
+  var mqClear = $('mqClear');
+  var mSearch = $('mSearch');
+  var mSearchBtn = $('mSearchBtn');
+  var mSearchCancel = $('mSearchCancel');
+  var listTitle = $('listTitle');
+  var listCount = $('listCount');
+  var listDesc = $('listDesc');
+  var srStatus = $('srStatus');
+  var emptyText = $('emptyText');
+  var emptyClear = $('emptyClear');
+  var emptyAll = $('emptyAll');
+
+  /* ---------- Build static controls ---------- */
+  function renderNav(){
+    sideNav.innerHTML = CATS.map(function(c){
+      var n = COUNTS[c.id];
+      return '<button class="nav-item' + (state.cat === c.id ? ' active' : '') + '" type="button" data-cat="' + c.id + '" style="--c:' + c.color + '" aria-pressed="' + (state.cat === c.id ? 'true' : 'false') + '">' +
+        '<span class="nav-cover"><img src="' + c.cover + '" alt="" width="600" height="230" decoding="async"></span>' +
+        '<span class="nav-label">' + iconSVG(c) + '<span class="nav-name">' + esc(c.nav) + '</span><span class="nav-count">' + n + '</span></span>' +
+      '</button>';
     }).join('');
   }
-  bindCards();
-}
-function bindCards(){
-  sectionsEl.querySelectorAll('[data-preview]').forEach(el => el.addEventListener('click', (e) => {
-    if (e.target.closest('a')) return;
-    openPreview(el.dataset.preview);
-  }));
-}
-function renderChips(){
-  chipsEl.innerHTML = CATS.map(([id, label]) => {
-    const n = SITES.filter(s => s.cat === id).length;
-    return `<button class="chip" data-cat="${id}">${label} · ${n}</button>`;
-  }).join('');
-  chipsEl.querySelectorAll('.chip').forEach(b => b.addEventListener('click', () => {
-    if (query) { query = ''; qEl.value = ''; render(); }
-    const sec = document.getElementById('cat-' + b.dataset.cat);
-    if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  }));
-}
 
-const modal = document.getElementById('modal');
-const frame = document.getElementById('mFrame');
-const mTitle = document.getElementById('mTitle');
-const mOpen = document.getElementById('mOpen');
-let lastFocus = null;
-function openPreview(slug){
-  const s = SITES.find(x => x.slug === slug);
-  if (!s) return;
-  const href = siteHref(s);
-  lastFocus = document.activeElement;
-  mTitle.textContent = s.title;
-  mOpen.href = href;
-  frame.src = href;
-  modal.classList.add('open');
-  modal.setAttribute('aria-hidden', 'false');
-  document.body.style.overflow = 'hidden';
-}
-function closePreview(){
-  modal.classList.remove('open');
-  modal.setAttribute('aria-hidden', 'true');
-  frame.src = 'about:blank';
-  document.body.style.overflow = '';
-  if (lastFocus) lastFocus.focus();
-}
-modal.querySelectorAll('[data-close]').forEach(el => el.addEventListener('click', closePreview));
-document.addEventListener('keydown', e => { if (e.key === 'Escape' && modal.classList.contains('open')) closePreview(); });
-qEl.addEventListener('input', e => { query = e.target.value; render(); });
-document.getElementById('modeText').textContent = IS_LOCAL ? '本地预览' : '在线版本';
-document.getElementById('topCount').textContent = SITES.length + ' 个网站';
-renderChips();
-render();
+  function renderTabs(){
+    var html = '<button class="q-chip" id="qChip" type="button" hidden>' +
+      ICON_SEARCH + '<span class="q-text" id="qChipText"></span>' + ICON_X +
+    '</button>';
+    html += CATS.map(function(c){
+      var active = state.cat === c.id;
+      return '<button class="tab' + (active ? ' active' : '') + '" type="button" data-cat="' + c.id + '" style="--c:' + c.color + '" aria-pressed="' + (active ? 'true' : 'false') + '">' +
+        iconSVG(c) + '<span>' + esc(c.label) + '</span><span class="n">' + COUNTS[c.id] + '</span>' +
+      '</button>';
+    }).join('');
+    catTabs.innerHTML = html;
+  }
+
+  function syncControls(){
+    Array.prototype.forEach.call(sideNav.querySelectorAll('.nav-item'), function(btn){
+      var on = btn.dataset.cat === state.cat;
+      btn.classList.toggle('active', on);
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    Array.prototype.forEach.call(catTabs.querySelectorAll('.tab'), function(btn){
+      var on = btn.dataset.cat === state.cat;
+      btn.classList.toggle('active', on);
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    var q = state.query.trim();
+    var chip = $('qChip');
+    if (chip) {
+      chip.hidden = !q;
+      var chipText = $('qChipText');
+      if (chipText) chipText.textContent = q;
+      chip.setAttribute('aria-label', '清除搜索：' + q);
+      chip.title = '清除搜索';
+    }
+    var hasQuery = !!state.query;
+    qClear.hidden = !hasQuery;
+    mqClear.hidden = !hasQuery;
+    qKbd.hidden = hasQuery;
+  }
+
+  /* ---------- Cards ---------- */
+  function cardHTML(s, i, animate){
+    var c = CAT_BY_ID[s.cat];
+    var href = siteHref(s);
+    var eager = i < 6;
+    var style = '--c:' + c.color + ';' + (animate ? '--d:' + Math.min(i, 11) * 28 + 'ms;' : '');
+    return '<article class="card" style="' + style + '">' +
+      '<img class="card-img" src="shots/' + s.slug + '.jpg" alt="' + esc(s.title) + ' 首页截图" width="960" height="600" loading="' + (eager ? 'eager' : 'lazy') + '" fetchpriority="' + (eager ? 'high' : 'auto') + '" decoding="async" draggable="false">' +
+      '<span class="card-chip" aria-hidden="true"><i class="cdot"></i><span class="chip-code">' + esc(s.code) + '</span><span class="chip-label">' + esc(c.label) + '</span></span>' +
+      '<button class="card-hit" type="button" data-slug="' + s.slug + '" aria-haspopup="dialog" aria-label="实时预览：' + esc(s.title) + '"></button>' +
+      '<div class="card-body">' +
+        '<div class="card-text">' +
+          '<h3 class="card-title">' + esc(s.title) + '</h3>' +
+          '<p class="card-desc">' + esc(s.desc) + '</p>' +
+        '</div>' +
+        '<span class="card-peek" aria-hidden="true">' + ICON_EYE + '</span>' +
+      '</div>' +
+      '<a class="card-open" href="' + href + '" target="_blank" rel="noopener noreferrer" aria-label="打开完整站点：' + esc(s.title) + '（新窗口）" title="打开完整站点">' + ICON_OPEN + '</a>' +
+    '</article>';
+  }
+
+  /* ---------- Render ---------- */
+  function render(opts){
+    opts = opts || {};
+    var animate = opts.animate !== false && !REDUCE;
+    var qRaw = state.query.trim();
+    var q = qRaw.toLowerCase();
+    var cat = CAT_BY_ID[state.cat];
+    var list = SITES.filter(function(s){
+      if (state.cat !== 'all' && s.cat !== state.cat) return false;
+      if (q && s._hay.indexOf(q) === -1) return false;
+      return true;
+    });
+    currentList = list;
+
+    gridEl.classList.toggle('no-anim', !animate);
+    gridEl.innerHTML = list.map(function(s, i){ return cardHTML(s, i, animate); }).join('');
+    emptyEl.hidden = list.length > 0;
+
+    var title, desc;
+    if (q) {
+      title = state.cat === 'all' ? '搜索结果' : cat.label + ' · 搜索结果';
+      desc = '“' + qRaw + '” 匹配到 ' + list.length + ' 个网站';
+    } else {
+      title = state.cat === 'all' ? '全部网站' : cat.label;
+      desc = cat.desc;
+    }
+    listTitle.textContent = title;
+    listCount.textContent = list.length + ' 个网站';
+    listDesc.textContent = desc;
+
+    if (!list.length) {
+      emptyText.textContent = qRaw
+        ? '没有与 “' + qRaw + '” 匹配的网站。换个更短的关键词，或清除筛选后再试。'
+        : '当前分类暂时没有网站，浏览全部网站看看吧。';
+      emptyClear.hidden = !qRaw;
+      emptyAll.hidden = !qRaw && state.cat === 'all';
+    }
+    syncControls();
+
+    var announce = title + '，共 ' + list.length + ' 个网站';
+    if (srStatus.textContent !== announce) srStatus.textContent = announce;
+  }
+
+  function syncURL(){
+    try {
+      var p = new URLSearchParams();
+      if (state.cat !== 'all') p.set('cat', state.cat);
+      if (state.query.trim()) p.set('q', state.query.trim());
+      var qs = p.toString();
+      history.replaceState(null, '', location.pathname + (qs ? '?' + qs : ''));
+    } catch(e){}
+  }
+
+  function revealCatalog(){
+    var head = document.querySelector('.catalog');
+    if (!head) return;
+    var mobile = window.matchMedia('(max-width: 1023px)').matches;
+    var offset = mobile ? 122 : 92;
+    var y = head.getBoundingClientRect().top + window.pageYOffset - offset;
+    if (y < 0) y = 0;
+    if (window.pageYOffset > y - 24) {
+      try { window.scrollTo({ top: y, behavior: REDUCE ? 'auto' : 'smooth' }); }
+      catch(e){ window.scrollTo(0, y); }
+    }
+  }
+
+  function centerActiveTab(){
+    var activeTab = catTabs.querySelector('.tab.active');
+    if (activeTab && activeTab.scrollIntoView) {
+      try { activeTab.scrollIntoView({ behavior: REDUCE ? 'auto' : 'smooth', inline: 'center', block: 'nearest' }); } catch(e){}
+    }
+  }
+
+  function setCat(id){
+    if (!CAT_BY_ID[id] || state.cat === id) return;
+    state.cat = id;
+    render({ animate: true });
+    syncURL();
+    centerActiveTab();
+    revealCatalog();
+  }
+
+  function setQuery(value, source){
+    if (state.query === value) return;
+    state.query = value;
+    if (source !== 'q') qEl.value = value;
+    if (source !== 'mq') mqEl.value = value;
+    render({ animate: false });
+    syncURL();
+    revealCatalog();
+  }
+
+  function clearSearch(){ setQuery('', 'all'); }
+
+  function browseAll(){
+    var changed = false;
+    if (state.cat !== 'all') { state.cat = 'all'; changed = true; }
+    state.query = '';
+    qEl.value = '';
+    mqEl.value = '';
+    render({ animate: true });
+    syncURL();
+    centerActiveTab();
+    if (changed) revealCatalog();
+  }
+
+  /* ---------- Events: filters & search ---------- */
+  sideNav.addEventListener('click', function(e){
+    var btn = e.target.closest('[data-cat]');
+    if (btn) setCat(btn.dataset.cat);
+  });
+  catTabs.addEventListener('click', function(e){
+    if (e.target.closest('#qChip')) { clearSearch(); return; }
+    var btn = e.target.closest('[data-cat]');
+    if (btn) setCat(btn.dataset.cat);
+  });
+  gridEl.addEventListener('click', function(e){
+    var hit = e.target.closest('.card-hit');
+    if (hit) openPreview(hit.dataset.slug, hit);
+  });
+
+  var composing = false;
+  function bindSearchInput(input, source){
+    input.addEventListener('compositionstart', function(){ composing = true; });
+    input.addEventListener('compositionend', function(e){ composing = false; setQuery(e.target.value, source); });
+    input.addEventListener('input', function(e){
+      if (composing || e.isComposing) return;
+      setQuery(e.target.value, source);
+    });
+  }
+  bindSearchInput(qEl, 'q');
+  bindSearchInput(mqEl, 'mq');
+  qEl.addEventListener('keydown', function(e){
+    if (e.key === 'Escape') {
+      e.preventDefault();
+      if (qEl.value) setQuery('', 'q'); else qEl.blur();
+    } else if (e.key === 'Enter') {
+      e.preventDefault();
+      qEl.blur();
+    }
+  });
+  mqEl.addEventListener('keydown', function(e){
+    if (e.key === 'Escape') {
+      e.preventDefault();
+      if (mqEl.value) { setQuery('', 'mq'); } else { closeMobileSearch(); }
+    } else if (e.key === 'Enter') {
+      e.preventDefault();
+      closeMobileSearch();
+    }
+  });
+  qClear.addEventListener('click', function(){ clearSearch(); qEl.focus(); });
+  mqClear.addEventListener('click', function(){ clearSearch(); mqEl.focus(); });
+
+  emptyClear.addEventListener('click', function(){ clearSearch(); });
+  emptyAll.addEventListener('click', function(){ browseAll(); });
+  emptyEl.addEventListener('click', function(e){
+    var sug = e.target.closest('[data-sug]');
+    if (!sug) return;
+    if (state.cat !== 'all') state.cat = 'all';
+    state.query = sug.dataset.sug;
+    qEl.value = state.query;
+    mqEl.value = state.query;
+    render({ animate: true });
+    syncURL();
+    centerActiveTab();
+  });
+
+  /* ---------- Mobile search ---------- */
+  function openMobileSearch(){
+    mSearch.hidden = false;
+    mSearch.classList.add('open');
+    mSearchBtn.setAttribute('aria-expanded', 'true');
+    mqEl.value = state.query;
+    requestAnimationFrame(function(){ mqEl.focus(); });
+  }
+  function closeMobileSearch(){
+    if (mSearch.hidden) return;
+    mSearch.classList.remove('open');
+    mSearch.hidden = true;
+    mSearchBtn.setAttribute('aria-expanded', 'false');
+    if (mSearch.contains(document.activeElement)) mSearchBtn.focus({ preventScroll: true });
+  }
+  mSearchBtn.addEventListener('click', function(){
+    if (mSearch.hidden) openMobileSearch(); else closeMobileSearch();
+  });
+  mSearchCancel.addEventListener('click', closeMobileSearch);
+
+  function openSearch(){
+    if (window.matchMedia('(max-width: 1023px)').matches) {
+      openMobileSearch();
+    } else {
+      qEl.focus();
+      qEl.select();
+    }
+  }
+
+  /* ---------- Modal ---------- */
+  var modal = $('modal');
+  var modalCard = $('modalCard');
+  var frame = $('mFrame');
+  var loader = $('mLoader');
+  var loaderText = $('mLoaderText');
+  var loaderOpen = $('mLoaderOpen');
+  var mTitle = $('mTitle');
+  var mSub = $('mSub');
+  var mCode = $('mCode');
+  var mBadgeLabel = $('mBadgeLabel');
+  var mDesc = $('mDesc');
+  var mTags = $('mTags');
+  var mOpen = $('mOpen');
+  var mCount = $('mCount');
+  var mFootCount = $('mFootCount');
+  var mPrev = $('mPrev');
+  var mNext = $('mNext');
+  var mPrevFoot = $('mPrevFoot');
+  var mNextFoot = $('mNextFoot');
+  var mClose = $('mClose');
+
+  var modalOpen = false;
+  var modalList = [];
+  var modalIndex = 0;
+  var lastFocus = null;
+  var loadSeq = 0;
+  var loadTimer = null;
+
+  function showSite(idx){
+    if (!modalList.length) return;
+    modalIndex = ((idx % modalList.length) + modalList.length) % modalList.length;
+    var s = modalList[modalIndex];
+    var c = CAT_BY_ID[s.cat];
+    var href = siteHref(s);
+
+    modalCard.style.setProperty('--c', c.color);
+    mCode.textContent = s.code;
+    mBadgeLabel.textContent = c.label;
+    mTitle.textContent = s.title;
+    mSub.textContent = s.en + ' · ' + siteHost(s);
+    mDesc.textContent = s.desc;
+    mTags.innerHTML = s.tags.map(function(t){ return '<span class="tag">' + esc(t) + '</span>'; }).join('');
+    mOpen.href = href;
+    mOpen.setAttribute('aria-label', '在新窗口打开 ' + s.title);
+    loaderOpen.href = href;
+
+    var countText = (modalIndex + 1) + ' / ' + modalList.length;
+    mCount.textContent = countText;
+    mFootCount.textContent = countText;
+    var single = modalList.length < 2;
+    mPrev.disabled = single; mNext.disabled = single;
+    mPrevFoot.disabled = single; mNextFoot.disabled = single;
+
+    loadSeq++;
+    var token = loadSeq;
+    clearTimeout(loadTimer);
+    frame.onload = null;
+    loader.style.setProperty('--shot', 'url("shots/' + s.slug + '.jpg")');
+    loader.classList.remove('hide');
+    loaderOpen.hidden = true;
+    loaderText.textContent = '正在载入「' + s.title + '」…';
+    frame.title = s.title + ' 实时预览';
+    frame.onload = function(){
+      if (token !== loadSeq) return;
+      loader.classList.add('hide');
+      clearTimeout(loadTimer);
+    };
+    loadTimer = setTimeout(function(){
+      if (token !== loadSeq) return;
+      loaderText.textContent = '加载时间较长，可直接在新窗口查看完整站点。';
+      loaderOpen.hidden = false;
+    }, 7000);
+    frame.src = href;
+  }
+
+  function openPreview(slug, trigger){
+    var idx = -1;
+    for (var i = 0; i < currentList.length; i++) {
+      if (currentList[i].slug === slug) { idx = i; break; }
+    }
+    if (idx < 0) return;
+    closeMobileSearch();
+    modalList = currentList.slice();
+    modalIndex = idx;
+    lastFocus = trigger || document.activeElement;
+    modalOpen = true;
+    document.documentElement.classList.add('modal-open');
+    app.inert = true;
+    modal.classList.add('open');
+    modal.setAttribute('aria-hidden', 'false');
+    showSite(idx);
+    void modal.offsetWidth;
+    modalCard.focus({ preventScroll: true });
+    setTimeout(function(){
+      if (modalOpen && !modal.contains(document.activeElement)) modalCard.focus({ preventScroll: true });
+    }, 80);
+  }
+
+  function closePreview(){
+    if (!modalOpen) return;
+    modalOpen = false;
+    modal.classList.remove('open');
+    modal.setAttribute('aria-hidden', 'true');
+    document.documentElement.classList.remove('modal-open');
+    app.inert = false;
+    loadSeq++;
+    clearTimeout(loadTimer);
+    frame.onload = null;
+    frame.src = 'about:blank';
+    if (lastFocus && document.contains(lastFocus)) {
+      requestAnimationFrame(function(){ lastFocus.focus({ preventScroll: true }); });
+    }
+  }
+
+  function stepPreview(dir){
+    if (!modalOpen || modalList.length < 2) return;
+    showSite(modalIndex + dir);
+  }
+
+  modal.addEventListener('click', function(e){
+    if (e.target.closest('[data-close]')) closePreview();
+  });
+  mClose.addEventListener('click', closePreview);
+  mPrev.addEventListener('click', function(){ stepPreview(-1); });
+  mNext.addEventListener('click', function(){ stepPreview(1); });
+  mPrevFoot.addEventListener('click', function(){ stepPreview(-1); });
+  mNextFoot.addEventListener('click', function(){ stepPreview(1); });
+
+  modal.addEventListener('keydown', function(e){
+    if (e.key !== 'Tab') return;
+    var focusables = Array.prototype.slice.call(modal.querySelectorAll('button:not([disabled]), a[href], iframe, [tabindex]:not([tabindex="-1"])')).filter(function(el){
+      return el.offsetParent !== null || el === frame;
+    });
+    if (!focusables.length) return;
+    var first = focusables[0];
+    var last = focusables[focusables.length - 1];
+    var active = document.activeElement;
+    if (e.shiftKey) {
+      if (active === first || active === modalCard) { e.preventDefault(); last.focus(); }
+    } else if (active === last) {
+      e.preventDefault(); first.focus();
+    }
+  });
+
+  /* ---------- Global keyboard ---------- */
+  document.addEventListener('keydown', function(e){
+    if (modalOpen) {
+      if (e.key === 'Escape') { e.preventDefault(); closePreview(); }
+      else if (e.key === 'ArrowLeft') { e.preventDefault(); stepPreview(-1); }
+      else if (e.key === 'ArrowRight') { e.preventDefault(); stepPreview(1); }
+      return;
+    }
+    var tag = document.activeElement && document.activeElement.tagName;
+    var typing = tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || (document.activeElement && document.activeElement.isContentEditable);
+    var key = e.key ? e.key.toLowerCase() : '';
+    if ((e.metaKey || e.ctrlKey) && key === 'k') {
+      e.preventDefault();
+      openSearch();
+      return;
+    }
+    if (e.key === '/' && !typing) {
+      e.preventDefault();
+      openSearch();
+      return;
+    }
+    if (e.key === 'Escape') {
+      if (!mSearch.hidden) { closeMobileSearch(); }
+      else if (document.activeElement === qEl && qEl.value) { setQuery('', 'q'); }
+    }
+  });
+
+  window.addEventListener('resize', function(){
+    if (window.matchMedia('(min-width: 1024px)').matches && !mSearch.hidden) {
+      mSearch.classList.remove('open');
+      mSearch.hidden = true;
+      mSearchBtn.setAttribute('aria-expanded', 'false');
+    }
+  });
+
+  /* ---------- Init ---------- */
+  var isMac = /Mac|iPhone|iPad|iPod/.test((navigator.platform || navigator.userAgent || ''));
+  qKbd.textContent = isMac ? '⌘K' : 'Ctrl K';
+  qEl.placeholder = '搜索 ' + SITES.length + ' 个网站…';
+  mqEl.placeholder = '搜索 ' + SITES.length + ' 个网站…';
+  $('statSites').textContent = SITES.length;
+  $('statCats').textContent = CATS.length - 1;
+  $('heroTitle').textContent = SITES.length + ' 个网站，一屏看尽。';
+
+  qEl.value = state.query;
+  mqEl.value = state.query;
+  renderNav();
+  renderTabs();
+  render({ animate: true });
+  syncURL();
+})();
 </script>
 </body>
 </html>
