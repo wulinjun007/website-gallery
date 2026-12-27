@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://linjunwu985-alt.github.io/website-gallery/">
+  <a href="https://wulinjun007.github.io/website-gallery/">
     <img src="online.svg" alt="打开网站图鉴" height="56">
   </a>
 </p>
@@ -10,11 +10,11 @@
 
 一座以 Apple 发布会幻灯片（appleslides.com）的深色便当式语言包装的静态网站视觉图鉴：真实首页截图、左侧视觉分类封面、顶部胶囊筛选与大图卡片网格，让人眼在首屏就能快速扫读、识别并打开每一个站点。
 
-- 在线网站：<https://linjunwu985-alt.github.io/website-gallery/>
+- 在线网站：<https://wulinjun007.github.io/website-gallery/>
 - 分类覆盖：设计研究（13）· 副业与经营（12）· 工具与图鉴（3）· 复刻与互动（3）· 知识科普（4）· 作品集（2）
 
 <p align="center">
-  <a href="https://linjunwu985-alt.github.io/website-gallery/">
+  <a href="https://wulinjun007.github.io/website-gallery/">
     <img src="preview.jpg" alt="网站图鉴首页预览" width="100%">
   </a>
 </p>
